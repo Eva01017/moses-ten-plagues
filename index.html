@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="摩西历险记——埃及十灾：顺着出埃及记第七章至第十二章，走过十灾、逾越节与出埃及。">
+  <title>摩西历险记——埃及十灾</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='%23ffd76a'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #24170f;
+      --gold: #ffe08a;
+      --gold-deep: #a87422;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html { font-size: 18px; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: #fff8ee;
+      font-family: "PingFang SC", "Microsoft YaHei", "微软雅黑", "Noto Sans CJK SC", sans-serif;
+      background:
+        radial-gradient(900px 420px at 50% -10%, rgba(255, 214, 120, 0.16), transparent 60%),
+        linear-gradient(180deg, #152a3c 0%, #2f5c68 46%, #b58d52 100%);
+      color-scheme: dark;
+    }
+    body.reduce *, body.reduce *::before, body.reduce *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    p { margin: 0.4em 0; }
+    h1, h2, .brand {
+      font-family: "STXinwei", "华文新魏", "KaiTi", "楷体", "Noto Serif CJK SC", serif;
+      font-weight: 400;
+      margin: 0;
+    }
+    ::selection { background: #e7b84a; color: var(--ink); }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    .sky, #snow { position: fixed; inset: 0; pointer-events: none; }
+    .sky { z-index: 0; }
+    #snow { z-index: 4; width: 100%; height: 100%; }
+    #app { position: relative; z-index: 2; }
+    #starfield {
+      position: absolute;
+      left: 0; top: 0;
+      width: 1px; height: 1px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    .tw {
+      position: absolute;
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 8px #fff;
+      animation: twinkle 3.6s ease-in-out infinite;
+    }
+    .tw:nth-child(odd) { animation-delay: -1.5s; }
+    @keyframes twinkle { 50% { opacity: 0.25; } }
+
+    #twinkles { position: absolute; inset: 0; }
+    .sky::after {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background:
+        radial-gradient(500px 260px at 20% 10%, rgba(120, 190, 255, 0.10), transparent 70%),
+        radial-gradient(420px 300px at 82% 18%, rgba(255, 190, 110, 0.10), transparent 70%);
+      animation: aurora 26s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes aurora {
+      from { transform: translate3d(-2%, -1%, 0) scale(1); opacity: 0.55; }
+      to { transform: translate3d(3%, 2%, 0) scale(1.08); opacity: 1; }
+    }
+    .meteor {
+      position: absolute;
+      width: 2px; height: 2px;
+      border-radius: 50%;
+      background: #fff7cf;
+      box-shadow: 0 0 6px #ffd76a;
+      opacity: 0;
+      animation: meteor 8s linear infinite;
+    }
+    .meteor::after {
+      content: "";
+      position: absolute;
+      right: 0; top: 50%;
+      width: 96px; height: 1px;
+      transform: translateY(-50%);
+      background: linear-gradient(90deg, rgba(255, 215, 106, 0), rgba(255, 247, 207, 0.95));
+    }
+    .meteor.m1 { top: 8%; left: 78%; animation-delay: 1.4s; }
+    .meteor.m2 { top: 22%; left: 92%; animation-delay: 4.2s; animation-duration: 10s; }
+    .meteor.m3 { top: 4%; left: 56%; animation-delay: 6.6s; animation-duration: 9s; }
+    @keyframes meteor {
+      0% { transform: translate3d(0, 0, 0); opacity: 0; }
+      8% { opacity: 1; }
+      30% { transform: translate3d(-190px, 125px, 0); opacity: 1; }
+      42% { transform: translate3d(-268px, 178px, 0); opacity: 0; }
+      100% { transform: translate3d(-360px, 240px, 0); opacity: 0; }
+    }
+
+    .scripture {
+      font-family: "KaiTi", "楷体", "STKaiti", "华文楷体", "Noto Serif CJK SC", serif;
+      line-height: 1.65;
+    }
+
+    .title-wrap {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px 120px;
+      position: relative;
+    }
+    .title-card { width: min(620px, 100%); text-align: center; position: relative; z-index: 1; }
+    .title-card .music { position: absolute; top: -8px; right: 0; }
+    .star-wrap {
+      width: 156px; height: 156px;
+      margin: 8px auto 0;
+      display: grid;
+      place-items: center;
+      position: relative;
+      color: var(--gold);
+    }
+    .star-wrap .rays {
+      position: absolute;
+      inset: -34px;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 220, 140, 0) 0 8deg,
+        rgba(255, 220, 140, 0.8) 9deg 12deg,
+        rgba(255, 220, 140, 0) 13deg 45deg
+      );
+      -webkit-mask: radial-gradient(circle, transparent 0 24%, #000 38% 60%, transparent 70%);
+      mask: radial-gradient(circle, transparent 0 24%, #000 38% 60%, transparent 70%);
+      animation: spin 32s linear infinite;
+    }
+    .star-wrap .svg-star {
+      width: 112px; height: 112px;
+      filter: drop-shadow(0 0 16px rgba(255, 210, 110, 0.9));
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse {
+      50% { transform: scale(1.06); filter: drop-shadow(0 0 26px rgba(255, 226, 150, 1)); }
+    }
+    .eyebrow {
+      letter-spacing: 0.24em;
+      font-size: 13px;
+      color: #e7c98a;
+      margin: 8px 0 4px;
+    }
+    h1 {
+      font-size: clamp(52px, 9vw, 84px);
+      color: #ffe7a8;
+      letter-spacing: 0.12em;
+      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+    .lede { margin: 8px 0 0; color: #f3e6c8; }
+    .title-card blockquote {
+      margin: 18px auto 8px;
+      text-align: left;
+      background: rgba(246, 236, 212, 0.95);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 16px 18px 12px;
+    }
+    .title-card blockquote p { margin: 0; font-size: 22px; }
+    .title-card blockquote footer {
+      margin-top: 8px;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: #8a5a22;
+    }
+    .fine { color: rgba(255, 244, 220, 0.78); font-size: 14px; line-height: 1.55; }
+    .title-card .fine { margin-top: 12px; }
+    .pine-row { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 150px; z-index: 0; overflow: hidden; }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 26px;
+      background: linear-gradient(180deg, #ffe7aa, #e6ad3a);
+      color: #3a2508;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      box-shadow: 0 7px 0 var(--gold-deep), 0 12px 24px rgba(0, 0, 0, 0.25);
+    }
+    .btn:active { transform: translateY(4px); box-shadow: 0 3px 0 var(--gold-deep); }
+    .music, .score {
+      border: 1px solid rgba(255, 224, 160, 0.4);
+      background: rgba(8, 16, 32, 0.45);
+      color: #ffe7a8;
+      border-radius: 999px;
+      padding: 8px 14px;
+    }
+    .music { min-height: 44px; }
+    .score.pop { animation: pop 0.35s ease; }
+    @keyframes pop { 40% { transform: scale(1.12); } }
+
+    .taskbar {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      align-items: center; justify-content: center;
+      min-height: 26px;
+    }
+    .task-line { font-size: 12px; color: #ffe7a8; letter-spacing: 0.06em; }
+    .task-chip {
+      font-size: 12px; line-height: 1;
+      border: 1px solid rgba(255, 224, 160, 0.35);
+      background: rgba(8, 16, 32, 0.42);
+      color: rgba(255, 240, 210, 0.75);
+      border-radius: 999px; padding: 5px 10px;
+    }
+    .task-chip.done {
+      background: rgba(255, 215, 106, 0.22);
+      color: #ffe7a8;
+      border-color: rgba(255, 215, 106, 0.7);
+    }
+    .difficulty { margin-top: 14px; }
+    .difficulty > span { font-size: 13px; color: #e7c98a; letter-spacing: 0.12em; }
+    .diff-row { display: flex; gap: 8px; justify-content: center; margin-top: 6px; flex-wrap: wrap; }
+    .diff {
+      border: 1px solid rgba(255, 224, 160, 0.4);
+      background: rgba(8, 16, 32, 0.42);
+      color: #ffe7a8; border-radius: 999px;
+      padding: 7px 16px; min-height: 40px;
+    }
+    .diff.on { background: linear-gradient(180deg, #ffe7aa, #e6ad3a); color: #3a2508; font-weight: 700; }
+    .badge {
+      display: inline-block; margin: 8px 0 2px;
+      border: 1px solid rgba(255, 215, 106, 0.7);
+      background: rgba(255, 215, 106, 0.18);
+      color: #ffe7a8; border-radius: 999px;
+      padding: 6px 14px; font-size: 14px;
+    }
+
+    .game {
+      width: min(980px, 100%);
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: 12px 14px 16px;
+      display: grid;
+      grid-template-rows: auto auto minmax(400px, min(600px, calc(100dvh - 210px))) auto;
+      align-content: center;
+      gap: 10px;
+    }
+    .game.no-verse { grid-template-rows: auto auto minmax(400px, min(660px, calc(100dvh - 130px))); }
+    .topbar { display: flex; align-items: center; gap: 10px; min-height: 52px; }
+    .brand { font-size: clamp(22px, 3vw, 32px); color: #ffe7a8; letter-spacing: 0.08em; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4); }
+    .pips { flex: 1; display: flex; justify-content: center; gap: 10px; }
+    .pip { display: flex; flex-direction: column; align-items: center; gap: 4px; color: rgba(255, 248, 230, 0.62); font-size: 12px; }
+    .pip span {
+      position: absolute;
+      width: 1px; height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    .pip i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.28); display: block; }
+    .pip.on { color: #ffe7a8; }
+    .pip.on i { background: #ffd76a; box-shadow: 0 0 8px #ffd76a; }
+    .pip.done i { background: #fff8e8; }
+    .score b { font-weight: 800; }
+
+    .stage {
+      position: relative;
+      height: 100%;
+      min-height: 380px;
+      border-radius: 22px;
+      overflow: auto;
+      border: 3px solid rgba(240, 210, 150, 0.38);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+      color: #fff8ee;
+      user-select: none;
+    }
+    .versebar {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      align-items: start;
+      align-self: start;
+      background: rgba(246, 236, 212, 0.96);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 10px 14px;
+      max-height: 22vh;
+      overflow: auto;
+    }
+    .versebar .tag {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      color: #8a5a22;
+      padding-top: 6px;
+    }
+    #verseText { margin: 0; font-size: 17px; }
+    .ref { margin: 4px 0 0; font-size: 12px; letter-spacing: 0.08em; color: #8a5a22; font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+
+    .scene-story, .scene-glory {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .reading {
+      margin: 16px;
+      height: auto;
+      max-height: calc(100% - 32px);
+      width: min(640px, calc(100% - 32px));
+      overflow: auto;
+      background: rgba(246, 236, 212, 0.94);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 22px 22px 18px;
+    }
+    .reading h2, .ending-copy h2, .overlay-card h2 { font-size: clamp(28px, 4vw, 40px); color: #6b3a22; text-align: center; letter-spacing: 0.08em; }
+    .reading .eyebrow { color: #a06a2c; text-align: center; }
+    .how {
+      background: rgba(120, 72, 24, 0.08);
+      border-left: 3px solid #e0a84a;
+      padding: 8px 12px;
+      border-radius: 0 12px 12px 0;
+    }
+    .reading .btn, .overlay-card .btn, .ending-copy .btn, .found-copy .btn { display: block; margin: 14px auto 4px; }
+
+    .scene-road { overflow: hidden; }
+    .scene-road {
+      background:
+        radial-gradient(circle at 50% 12%, rgba(255, 216, 120, 0.3), transparent 18%),
+        linear-gradient(180deg, #123a52 0%, #2e7c86 38%, #c2a06a 39%, #8b6a42 100%);
+    }
+    .scene-inn {
+      background: linear-gradient(180deg, #18344f 0%, #7b5a3c 46%, #2a241c 46%, #1a1612 100%);
+    }
+    .scene-manger {
+      background:
+        radial-gradient(circle at 50% 70%, rgba(255, 186, 90, 0.3), transparent 36%),
+        linear-gradient(180deg, #3a2a18, #8a663a 70%, #564026);
+    }
+    .scene-field {
+      background: linear-gradient(180deg, #16364a 0%, #356b5e 42%, #6f8f4f 43%, #3f6a3a 100%);
+    }
+    .scene-glory {
+      background: radial-gradient(circle at 50% 0%, #fff1c4 0%, #d9a24a 22%, #1a2138 72%);
+    }
+    .scene-magi {
+      background:
+        radial-gradient(circle at 70% 18%, rgba(255, 214, 120, 0.35), transparent 16%),
+        linear-gradient(180deg, #2a2a26 0%, #5a4630 58%, #8a6a42 59%, #4a3622 100%);
+    }
+    .scene-end {
+      background: linear-gradient(180deg, #e0b56a, #c98f5a 40%, #7d6a44);
+      color: #2a1b10;
+    }
+    .scene-story {
+      background:
+        radial-gradient(circle at 50% 20%, rgba(255, 214, 120, 0.22), transparent 30%),
+        linear-gradient(180deg, #243a3e, #5b6a52);
+    }
+    body[data-plague="p1"] .stage {
+      background: linear-gradient(180deg, #3a1220 0%, #8a2b36 45%, #c46b57 100%);
+    }
+    body[data-plague="p4"] .stage {
+      background: linear-gradient(180deg, #2b2a24 0%, #55503a 55%, #746944 100%);
+    }
+    body[data-plague="p7"] .stage {
+      background: linear-gradient(180deg, #22384c 0%, #58798f 50%, #a8bcc8 100%);
+    }
+
+    .world { position: absolute; inset: 0; }
+    .lane {
+      position: absolute;
+      left: 8%; right: 8%; top: 20%; bottom: 0;
+      background-image:
+        repeating-linear-gradient(to bottom, rgba(226, 246, 240, 0.55) 0 12px, transparent 12px 30px),
+        linear-gradient(90deg, rgba(18, 58, 82, 0.55), rgba(46, 124, 134, 0.78) 18%, rgba(120, 190, 180, 0.85) 50%, rgba(46, 124, 134, 0.78) 82%, rgba(18, 58, 82, 0.55));
+      background-size: 7px 32px, 100% 100%;
+      background-repeat: repeat-y, no-repeat;
+      background-position: center 0, 0 0;
+      clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+      animation: lane 0.7s linear infinite;
+    }
+    @keyframes lane { to { background-position: center 32px, 0 0; } }
+    .town {
+      position: absolute;
+      left: 50%; top: 8%;
+      width: 180px; height: 70px;
+      transform-origin: 50% 100%;
+      transform: translateX(-50%) scale(0.7);
+    }
+    .town-star {
+      width: 22px; height: 22px;
+      margin: 0 auto 4px;
+      color: var(--gold);
+      filter: drop-shadow(0 0 8px #ffd76a);
+    }
+    .town-houses { display: flex; align-items: flex-end; justify-content: center; gap: 6px; height: 40px; }
+    .town-houses i { display: block; width: 22px; background: #d7c4a3; border-radius: 2px 2px 0 0; box-shadow: inset 0 -8px 0 #6b442c; }
+    .town-houses i:nth-child(1) { height: 22px; }
+    .town-houses i:nth-child(2) { height: 34px; width: 28px; }
+    .town-houses i:nth-child(3) { height: 18px; }
+    .hud { position: absolute; left: 14px; top: 12px; right: 14px; z-index: 3; }
+    .hud-label { font-size: 14px; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); }
+    .bar {
+      margin-top: 6px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 236, 190, 0.35);
+      overflow: hidden;
+    }
+    #barFill { height: 100%; width: 0; background: linear-gradient(90deg, #e6ad3a, #fff1c2); }
+    .player {
+      position: absolute;
+      top: 60%;
+      left: 50%;
+      width: 132px;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.35));
+    }
+    .player.hurt { filter: brightness(1.6) saturate(0.6); }
+    .actor {
+      position: absolute;
+      width: 46px; height: 46px;
+      transform: translate(-50%, -50%);
+      color: var(--gold);
+      filter: drop-shadow(0 0 8px rgba(255, 210, 100, 0.8));
+    }
+    .actor.rock { width: 58px; height: 46px; color: inherit; filter: none; }
+    .controls {
+      position: absolute;
+      left: 14px; right: 14px; bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      z-index: 4;
+    }
+    .controls button {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      border: 0;
+      font-size: 34px;
+      background: rgba(255, 224, 150, 0.95);
+      color: #3a2508;
+      box-shadow: 0 6px 0 var(--gold-deep);
+      touch-action: none;
+    }
+    .controls button:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--gold-deep); }
+    .toast {
+      position: absolute;
+      left: 50%; top: 18%;
+      transform: translateX(-50%);
+      background: rgba(10, 16, 28, 0.78);
+      color: #fff6df;
+      padding: 8px 14px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+    .floater {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      color: #ffe7a3;
+      font-weight: 800;
+      z-index: 4;
+      pointer-events: none;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      animation: floatup 0.7s ease forwards;
+    }
+    @keyframes floatup { to { transform: translate(-50%, -180%); opacity: 0; } }
+    .world.shake { animation: shake 0.28s linear; }
+    @keyframes shake {
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+    }
+    .overlay {
+      position: absolute; inset: 0;
+      background: rgba(6, 12, 24, 0.55);
+      display: grid; place-items: center;
+      z-index: 6;
+      padding: 16px;
+    }
+    .overlay-card {
+      width: min(440px, 100%);
+      background: linear-gradient(180deg, #f8efd8, #ead9b4);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 22px 18px 16px;
+      text-align: center;
+    }
+
+    .scene-head { padding: 14px 16px 0; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
+    .scene-head h2 { color: #ffe7a8; font-size: 28px; letter-spacing: 0.08em; }
+    .scene-head p { margin: 4px 0 0; font-size: 15px; }
+    .street {
+      position: absolute;
+      left: 0; right: 0; top: 78px; bottom: 92px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 18px;
+      padding: 10px 16px 0;
+    }
+    .house {
+      width: min(30%, 190px);
+      height: 78%;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      position: relative;
+    }
+    .house .roof {
+      position: absolute;
+      top: 0; left: -6%; right: -6%;
+      height: 42px;
+      background: #4e3428;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
+    .house .building {
+      position: absolute;
+      left: 0; right: 0; top: 36px; bottom: 0;
+      background: linear-gradient(180deg, #d37a58, #8e4034);
+      border-radius: 4px 4px 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 12px;
+      box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.12);
+    }
+    .house.stable { height: 64%; }
+    .house.stable .building { background: linear-gradient(180deg, #c49a62, #6e4a2c); }
+    .windows { display: flex; gap: 8px; margin-bottom: 10px; }
+    .windows i, .doorlight {
+      width: 16px; height: 22px;
+      background: #f6d98a;
+      box-shadow: 0 0 12px #f6d98a;
+      border-radius: 2px;
+    }
+    .door {
+      width: 32px; height: 42px;
+      background: #3a2418;
+      border-radius: 4px 4px 0 0;
+    }
+    .guide-star {
+      position: absolute;
+      left: 50%; top: -8px;
+      width: 28px; height: 28px;
+      transform: translateX(-50%);
+      color: var(--gold);
+      filter: drop-shadow(0 0 8px #ffd76a);
+      animation: pulse 1.8s ease-in-out infinite;
+      z-index: 2;
+    }
+    .house.hinting .guide-star { transform: translateX(-50%) scale(1.2); }
+    .house.knocked .building { animation: knock 0.35s ease; }
+    @keyframes knock {
+      20% { transform: translateX(-3px); }
+      40% { transform: translateX(3px); }
+      60% { transform: translateX(-2px); }
+      80% { transform: translateX(2px); }
+    }
+    .house.open .door { background: #f6d98a; box-shadow: 0 0 16px #f6d98a; }
+    .story-row {
+      position: absolute;
+      left: 12px; right: 12px; bottom: 12px;
+      background: rgba(8, 14, 24, 0.72);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .story-row p { margin: 0; font-size: 15px; }
+    .story-row .tag {
+      display: inline-block;
+      margin-right: 6px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: #e7c98a;
+    }
+
+    .manger-layout {
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto 1fr auto auto;
+      padding-bottom: 12px;
+    }
+    .crib-wrap { display: grid; place-items: center; position: relative; }
+    .crib {
+      width: min(340px, 78%);
+      min-height: 132px;
+      background: linear-gradient(180deg, #f0d093, #c48a3c);
+      border-radius: 12px 12px 18px 18px;
+      box-shadow: inset 0 -14px 0 rgba(90, 50, 10, 0.25), 0 14px 0 #6a4018;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 12px 22px;
+      position: relative;
+    }
+    .chip {
+      background: rgba(255, 248, 230, 0.9);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 13px;
+    }
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      min-height: 28px;
+      margin-bottom: 8px;
+    }
+    .baby { width: 168px; filter: drop-shadow(0 10px 8px rgba(60, 30, 8, 0.28)); }
+    .baby svg { width: 100%; height: auto; display: block; }
+    .halo {
+      position: absolute;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      left: 50%; top: 42%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255, 220, 140, 0.75), transparent 68%);
+      pointer-events: none;
+    }
+    .item-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 0 12px; }
+    .item-btn, .chest {
+      border: 0;
+      border-radius: 14px;
+      background: rgba(255, 246, 220, 0.94);
+      color: var(--ink);
+      min-width: 108px;
+      min-height: 64px;
+      padding: 8px 10px;
+    }
+    .item-btn:disabled { opacity: 0.45; }
+    .item-btn b, .chest b { display: block; font-size: 16px; }
+    .item-btn span, .chest span { display: block; font-size: 12px; color: #6d5434; }
+    .finish-note { text-align: center; padding: 8px 16px 0; font-size: 15px; }
+
+    .flock { position: absolute; inset: 0; }
+    .pen {
+      position: absolute;
+      right: 5%; top: 14%; bottom: 16%;
+      width: 20%;
+      border: 4px solid #e6d3ae;
+      border-radius: 12px;
+      box-shadow: inset 0 0 0 2px rgba(90, 60, 20, 0.25);
+      background: rgba(255, 236, 190, 0.08);
+    }
+    .pen span {
+      position: absolute;
+      left: 50%; bottom: 6px;
+      transform: translateX(-50%);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+    }
+    .sheep {
+      position: absolute;
+      width: 78px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.3));
+    }
+    .sheep.penned { width: 56px; }
+    .sheep-count {
+      position: absolute;
+      left: 14px; top: 12px;
+      background: rgba(8, 16, 28, 0.55);
+      border-radius: 999px;
+      padding: 6px 12px;
+      z-index: 2;
+    }
+
+    .found {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+    .magi-layout {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .magi-top, .gift-row { padding: 8px 16px; }
+    .magi-top h2 { color: #ffe7a8; font-size: 28px; letter-spacing: 0.08em; }
+    .gift-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; align-items: end; padding-bottom: 8px; }
+    .chest { min-width: 120px; transition: transform 0.2s ease; }
+    .chest.given {
+      background: linear-gradient(180deg, #fff1c2, #e6ad3a);
+      transform: translateY(-8px);
+    }
+    .chest.shake { animation: shake 0.28s linear; }
+    .magi-art {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      width: min(520px, 94%);
+      margin: 0 auto;
+      min-height: 160px;
+    }
+    .found-art { padding: 12px 12px 0; }
+    .magi-art svg, .found-art svg, .ending-art svg {
+      width: 100%;
+      height: auto;
+      max-height: 300px;
+      display: block;
+      border-radius: 12px;
+    }
+    .quest-layout { position: relative; height: 100%; display: flex; flex-direction: column; }
+    .quest-art { flex: 1; display: grid; place-items: center; position: relative; min-height: 180px; }
+    .quest-art > svg { width: min(520px, 94%); max-height: 300px; border-radius: 12px; }
+    .quest-star {
+      position: absolute; top: 12%; left: 74%;
+      width: 52px; height: 52px; border: 0; padding: 0;
+      background: transparent; color: var(--gold);
+      filter: drop-shadow(0 0 10px #ffd76a);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    .quest-star svg { display: block; width: 100%; height: 100%; }
+    .quest-choices {
+      position: absolute; left: 12px; right: 12px; bottom: 86px;
+      display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; z-index: 2;
+    }
+    .choice-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .choice {
+      border: 1px solid rgba(255, 224, 160, 0.45);
+      background: rgba(8, 16, 32, 0.5);
+      color: #ffe7a8; border-radius: 999px;
+      padding: 9px 16px; min-height: 44px;
+    }
+    .found-copy { padding: 4px 16px 14px; text-align: center; }
+    .found-copy h2 { color: #ffe7a8; }
+
+    .ending { height: 100%; overflow: auto; }
+    .ending-art {
+      padding: 12px 12px 0;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 8px;
+      align-items: center;
+    }
+    .ending-copy {
+      margin: 8px 12px 12px;
+      background: rgba(246, 236, 212, 0.96);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 12px 16px 16px;
+      text-align: center;
+    }
+    .keyverse { font-size: 22px; color: #7a2e24; margin: 8px 0 0; }
+    .score-hero { margin: 8px 0; }
+    .score-hero b {
+      font-family: "STXinwei", "华文新魏", "KaiTi", "楷体", serif;
+      font-size: 54px;
+      font-weight: 400;
+      color: #a06a2c;
+      line-height: 1;
+    }
+    .bless { font-size: 20px; color: #7a2e24; }
+
+    .svg-star { display: block; width: 100%; height: 100%; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 720px) {
+      html { font-size: 16px; }
+      .game, .game.no-verse { grid-template-rows: auto auto minmax(320px, 1fr) auto; }
+      .pip span { display: none; }
+      .task-chip { padding: 4px 8px; }
+      .quest-star { width: 44px; height: 44px; }
+      .brand { font-size: 20px; }
+      .ending-art { grid-template-columns: 1fr; }
+      .street { gap: 8px; }
+      .controls button { width: 64px; height: 64px; }
+      .title-card .music {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 6;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div id="starfield"></div>
+    <div id="twinkles"></div>
+    <i class="tw" style="left:12%;top:16%"></i>
+    <i class="tw" style="left:28%;top:8%"></i>
+    <i class="tw" style="left:63%;top:12%"></i>
+    <i class="tw" style="left:78%;top:22%"></i>
+    <i class="tw" style="left:88%;top:9%"></i>
+    <i class="meteor m1"></i>
+    <i class="meteor m2"></i>
+    <i class="meteor m3"></i>
+  </div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div id="app"></div>
+  <script>
+    "use strict";
+
+    const ROAD_SECONDS = 15;
+    const DIFFICULTIES = {
+      easy: { key: "easy", label: "轻松", roadSeconds: 18, spawn: 0.86, rock: 0.18, sheepSpeed: 0.7, taskStars: 6 },
+      normal: { key: "normal", label: "标准", roadSeconds: 15, spawn: 0.62, rock: 0.26, sheepSpeed: 1, taskStars: 12 },
+      hard: { key: "hard", label: "挑战", roadSeconds: 12, spawn: 0.48, rock: 0.36, sheepSpeed: 1.35, taskStars: 16 }
+    };
+    const TASKS = [
+      { id: "stargazer", label: "认明灾祸", desc: "在跑动关卡中收集足够的星光记号" },
+      { id: "explorer", label: "分别歌珊", desc: "把牲畜领进歌珊的安全圈里" },
+      { id: "wise", label: "守住逾越", desc: "按经文次序完成逾越节礼仪" }
+    ];
+    const PLAGUES = [
+      {
+        id: "p1", n: 1, name: "血灾", ref: "出埃及记 7:17",
+        verse: "「我要用我手里的杖击打河中的水，水就变作血；因此，你必知道我是耶和华。」",
+        intro: "摩西在尼罗河边举杖，河水泛起红色波纹。左右移动，避开红浪，收集星光记号。",
+        hud: "尼罗河岸", obstacle: "wave",
+        tagline: "河水变红，埃及人不能再喝河里的水。"
+      },
+      {
+        id: "p2", n: 2, name: "蛙灾", ref: "出埃及记 8:2",
+        verse: "「你若不肯容他们去，我必使青蛙糟蹋你的四境。」",
+        intro: "青蛙从河里跳出来，跳进屋子和田间。点一点青蛙，把它们领回河边。",
+        gatherLabel: "青蛙",
+        tagline: "青蛙满了埃及地，法老才承认耶和华是神。"
+      },
+      {
+        id: "p3", n: 3, name: "虱灾", ref: "出埃及记 8:16",
+        verse: "「伸出你的杖击打地上的尘土，使尘土在埃及遍地变作虱子。」",
+        intro: "亚伦伸杖击打地土。点一点尘土、炉灰和记号，看微小的虱从土里出来。",
+        tagline: "连尘土也变作了虱，行法术的说：这是神的手手段。"
+      },
+      {
+        id: "p4", n: 4, name: "蝇灾", ref: "出埃及记 8:21",
+        verse: "「你若不容我的百姓去，我要叫成群的苍蝇到你和你臣仆并你百姓的身上，进你的房屋，并且埃及人的房屋和他们所住的地都要满了成群的苍蝇。」",
+        intro: "成群的蝇影掠过埃及。左右移动，避开蝇群，收集星光记号。",
+        hud: "埃及房屋", obstacle: "fly",
+        tagline: "蝇群进入房屋，法老却仍不放以色列人去。"
+      },
+      {
+        id: "p5", n: 5, name: "畜疫之灾", ref: "出埃及记 9:3",
+        verse: "「耶和华的手加在你田间的牲畜上，就是在马、驴、骆驼、牛群、羊群上，必有重重的瘟疫。」",
+        intro: "田野里的牲畜遇灾。点一点它们，把牛羊领进歌珊的安全圈里。",
+        gatherLabel: "牛羊",
+        tagline: "以色列人的牲畜一只也没有死，神分别了他的百姓。"
+      },
+      {
+        id: "p6", n: 6, name: "疮灾", ref: "出埃及记 9:9",
+        verse: "「这灰要在埃及全地变作尘土，在人身上和牲畜身上成了起泡的疮。」",
+        intro: "摩西向天扬起炉灰。读一读经文，看神怎样向法老显明他的能力。",
+        tagline: "炉灰扬起，疮灾临到；法老的心仍旧刚硬。"
+      },
+      {
+        id: "p7", n: 7, name: "雹灾", ref: "出埃及记 9:18",
+        verse: "「到明天约在这时候，我必叫重大的冰雹降下，自从埃及开国以来，没有这样的冰雹。」",
+        intro: "冰雹从天而降。左右移动，躲开冰雹，收集星光记号。",
+        hud: "田野上空", obstacle: "hail",
+        tagline: "冰雹击打埃及，歌珊地却没有冰雹。"
+      },
+      {
+        id: "p8", n: 8, name: "蝗灾", ref: "出埃及记 10:4–5",
+        verse: "「你若不肯容我的百姓去，明天我要使蝗虫进入你的境内，遮满地面，甚至看不见地，并且吃那冰雹所剩的和田间所长的一切树木。」",
+        intro: "蝗虫遮满地面，田野失了颜色。读一读，随后经文会告诉你地都黑暗了。",
+        tagline: "蝗虫吃尽菜蔬，法老求摩西祷告，却仍不放人去。"
+      },
+      {
+        id: "p9", n: 9, name: "黑暗之灾", ref: "出埃及记 10:21",
+        verse: "「你向天伸杖，使埃及地黑暗；这黑暗似乎摸得着。」",
+        intro: "埃及地黑暗，歌珊地却有光。点火柱，跟着光走；再选法老的回应。",
+        tagline: "黑暗笼罩埃及三日，惟有以色列人家中都有亮光。"
+      },
+      {
+        id: "p10", n: 10, name: "长子之灾与逾越节", ref: "出埃及记 12:13",
+        verse: "「这血要在你们所住的房屋上作记号；我一见这血，就越过你们去。」",
+        intro: "读经文，按次序完成逾越节的记号：宰羔羊、涂血、吃无酵饼。",
+        tagline: "门框上有血作记号，灭命的天使就越过他们。"
+      }
+    ];
+    const SCENE_PLAGUE = { p1: 0, p2: 1, p3: 2, p4: 3, p5: 4, p6: 5, p7: 6, p8: 7, p9: 8, p10: 9 };
+    const NEXT_SCENE = {
+      prologue: "p1", p1: "p2", p2: "p3", p3: "p4", p4: "p5",
+      p5: "p6", p6: "p7", p7: "p8", p8: "p9", p9: "p10", p10: "ending"
+    };
+    const VERSES = {
+      prologue: {
+        ref: "出埃及记 7:16",
+        text: "「容我的百姓去，好在旷野侍奉我。」"
+      },
+      ending: {
+        ref: "出埃及记 12:51",
+        text: "「正当那日，耶和华将以色列人按着他们的军队，从埃及地领出来。」"
+      }
+    };
+    PLAGUES.forEach((p, i) => {
+      VERSES["p" + (i + 1)] = { ref: p.ref, text: p.verse };
+    });
+
+    const PIPS = [
+      { scenes: ["prologue", "p1", "p2"], label: "一二灾" },
+      { scenes: ["p3", "p4"], label: "三四灾" },
+      { scenes: ["p5", "p6"], label: "五六灾" },
+      { scenes: ["p7", "p8"], label: "七八灾" },
+      { scenes: ["p9", "p10"], label: "九十灾" }
+    ];
+
+    const MANGER_ITEMS = [
+      { name: "一把尘土", short: "尘土" },
+      { name: "炉灰", short: "炉灰" },
+      { name: "亚伦的杖", short: "杖" },
+      { name: "细小的记号", short: "记号" }
+    ];
+
+    const GIFTS = [
+      { id: "lamb", name: "羔羊", hint: "逾越节宰杀的羊" },
+      { id: "blood", name: "血", hint: "涂在门框和门楣上" },
+      { id: "bread", name: "无酵饼", hint: "赶快吃，预备起行" }
+    ];
+
+    const SCENE_CLASS = {
+      prologue: "scene-story",
+      p1: "scene-road",
+      p2: "scene-field",
+      p3: "scene-manger",
+      p4: "scene-road",
+      p5: "scene-field",
+      p6: "scene-story",
+      p7: "scene-road",
+      p8: "scene-story",
+      p9: "scene-glory",
+      p10: "scene-magi",
+      ending: "scene-end"
+    };
+
+    const state = {
+      scene: "title",
+      score: 0,
+      difficulty: "normal",
+      tasks: { stargazer: false, explorer: false, wise: false },
+      rewardGiven: false
+    };
+    const input = { left: false, right: false };
+    const audio = { ctx: null, enabled: false, unlocked: false, timer: null };
+    const timers = [];
+    let loopToken = 0;
+    let journey = null;
+    let sheepRun = null;
+    let toastTimer = 0;
+
+    const MELODY = [
+      [62, 1], [65, 1], [67, 2], [69, 2],
+      [67, 1], [65, 1], [62, 3],
+      [0, 2],
+      [64, 1], [67, 1], [69, 2], [71, 2],
+      [69, 1], [67, 1], [64, 3],
+      [0, 4]
+    ];
+
+    const app = document.getElementById("app");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) document.body.classList.add("reduce");
+
+    function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+
+    function on(id, ev, fn) {
+      const node = document.getElementById(id);
+      if (node) node.addEventListener(ev, fn);
+    }
+
+    function later(fn, ms) {
+      const id = setTimeout(fn, ms);
+      timers.push(id);
+      return id;
+    }
+
+    function halt() {
+      loopToken += 1;
+      timers.splice(0).forEach(clearTimeout);
+    }
+
+    function readBest() {
+      try { return Number(localStorage.getItem("moses-plagues-best") || 0); }
+      catch (e) { return 0; }
+    }
+
+    function writeBest(n) {
+      try { localStorage.setItem("moses-plagues-best", String(n)); }
+      catch (e) { /* 本地文件打开时，个别浏览器会拒绝存储 */ }
+    }
+
+    function cfg() { return DIFFICULTIES[state.difficulty]; }
+
+    function plague() {
+      const i = SCENE_PLAGUE[state.scene];
+      return i === undefined ? null : PLAGUES[i];
+    }
+
+    function taskbarHTML() {
+      const done = TASKS.filter((t) => state.tasks[t.id]).length;
+      return '<span class="task-line">探索 ' + done + "/" + TASKS.length + "</span>" +
+        TASKS.map((t) =>
+          '<span class="task-chip' + (state.tasks[t.id] ? " done" : "") + '" title="' + t.desc + '">' +
+          (state.tasks[t.id] ? "✓ " : "") + t.label + "</span>"
+        ).join("");
+    }
+
+    function renderTaskBar() {
+      const bar = document.getElementById("taskBar");
+      if (bar) bar.innerHTML = taskbarHTML();
+    }
+
+    function completeTask(id) {
+      if (state.tasks[id]) return;
+      state.tasks[id] = true;
+      addScore(2);
+      chime(880, 0.28);
+      const task = TASKS.find((t) => t.id === id);
+      toast("探索完成 · " + (task ? task.label : id) + " +2");
+      renderTaskBar();
+    }
+
+    function starSVG() {
+      return '<svg viewBox="0 0 100 100" class="svg-star" aria-hidden="true"><polygon points="50,4 62,36 96,36 68,56 78,90 50,70 22,90 32,56 4,36 38,36" fill="currentColor"/></svg>';
+    }
+
+    function rockSVG() {
+      return '<svg viewBox="0 0 80 60" aria-hidden="true"><ellipse cx="40" cy="50" rx="26" ry="6" fill="rgba(0,0,0,.25)"/><path d="M14 46 L24 22 L40 14 L58 24 L68 46 Z" fill="#8d97a3"/><path d="M24 22 L40 14 L44 28 L30 32 Z" fill="#c5ced6"/></svg>';
+    }
+
+    function obstacleSVG() {
+      const p = plague();
+      if (p && p.obstacle === "wave") {
+        return '<svg viewBox="0 0 80 60" aria-hidden="true"><path d="M6 38 Q20 24 34 38 T62 38 T78 38 L78 54 L6 54 Z" fill="#b63b46"/><path d="M6 30 Q20 16 34 30 T62 30 T78 30" fill="none" stroke="#e58379" stroke-width="5"/></svg>';
+      }
+      if (p && p.obstacle === "fly") {
+        return '<svg viewBox="0 0 80 60" aria-hidden="true"><circle cx="28" cy="24" r="4" fill="#3b3528"/><circle cx="50" cy="36" r="5" fill="#3b3528"/><circle cx="64" cy="20" r="3" fill="#3b3528"/><path d="M24 20 L18 14 M32 20 L38 14 M46 32 L40 26 M54 32 L60 26" stroke="#6f6550" stroke-width="2"/></svg>';
+      }
+      if (p && p.obstacle === "hail") {
+        return '<svg viewBox="0 0 80 60" aria-hidden="true"><circle cx="26" cy="26" r="9" fill="#dcecf3"/><circle cx="48" cy="36" r="11" fill="#bcd9e8"/><circle cx="64" cy="20" r="6" fill="#eaf6fa"/></svg>';
+      }
+      return rockSVG();
+    }
+
+    function gatherSVG() {
+      const p = plague();
+      if (p && p.id === "p2") {
+        return '<svg viewBox="0 0 86 64" aria-hidden="true"><ellipse cx="43" cy="48" rx="26" ry="8" fill="rgba(0,0,0,.18)"/><ellipse cx="43" cy="34" rx="22" ry="16" fill="#5f9b63"/><circle cx="24" cy="22" r="7" fill="#6faf72"/><circle cx="62" cy="22" r="7" fill="#6faf72"/><circle cx="30" cy="28" r="2.4" fill="#1f3320"/><circle cx="56" cy="28" r="2.4" fill="#1f3320"/><path d="M16 40 Q8 34 6 42 M70 40 Q78 34 80 42" stroke="#4d8a55" stroke-width="3" fill="none"/></svg>';
+      }
+      return '<svg viewBox="0 0 86 64" aria-hidden="true"><ellipse cx="42" cy="48" rx="26" ry="7" fill="rgba(0,0,0,.18)"/><path d="M18 42 L18 26 L30 20 L52 20 L66 28 L68 42 Z" fill="#c9a06a"/><rect x="24" y="42" width="5" height="10" rx="2" fill="#6b4a2c"/><rect x="38" y="42" width="5" height="10" rx="2" fill="#6b4a2c"/><rect x="56" y="42" width="5" height="10" rx="2" fill="#6b4a2c"/><circle cx="62" cy="28" r="2" fill="#2b1b12"/><path d="M18 26 L12 18 M66 28 L76 20" stroke="#8a663a" stroke-width="3"/></svg>';
+    }
+
+    function travelerSVG() {
+      return '<svg viewBox="0 0 150 110" aria-hidden="true"><ellipse cx="78" cy="100" rx="40" ry="6" fill="rgba(0,0,0,.25)"/><ellipse cx="86" cy="74" rx="30" ry="15" fill="#d9c08a"/><ellipse cx="116" cy="64" rx="14" ry="10" fill="#c9a86f"/><polygon points="106,56 112,36 122,56" fill="#c9a86f"/><circle cx="122" cy="62" r="1.7" fill="#2b1b12"/><rect x="66" y="84" width="5" height="14" rx="2" fill="#6b4a2c"/><rect x="80" y="84" width="5" height="14" rx="2" fill="#6b4a2c"/><rect x="96" y="84" width="5" height="14" rx="2" fill="#6b4a2c"/><rect x="108" y="82" width="5" height="14" rx="2" fill="#6b4a2c"/><circle cx="78" cy="40" r="9" fill="#c98f62"/><path d="M64 52 Q78 44 92 52 L88 78 L68 78 Z" fill="#efe2c2"/><path d="M66 34 Q78 22 92 34 L90 42 Q78 34 68 42 Z" fill="#e8d9b4"/><circle cx="42" cy="46" r="9" fill="#c98f62"/><path d="M28 58 Q42 50 56 58 L54 96 L30 96 Z" fill="#3f6b6b"/><path d="M30 40 Q42 28 54 40 L52 48 Q42 40 32 48 Z" fill="#e8d9b4"/><line x1="22" y1="46" x2="22" y2="100" stroke="#b58d52" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="46" r="3.2" fill="#ffd56a"/></svg>';
+    }
+
+    function stableSVG() {
+      return '<svg viewBox="0 0 760 420" role="img" aria-label="以色列人带着无酵饼和行囊离开埃及"><rect width="760" height="420" fill="#e8bd76"/><circle cx="650" cy="70" r="42" fill="#ffe7a8"/><polygon points="120,330 220,150 320,330" fill="#c99a56"/><polygon points="300,330 400,180 500,330" fill="#b88646"/><polygon points="80,350 180,230 280,350" fill="#d9aa62"/><rect x="0" y="340" width="760" height="80" fill="#c78e52"/><ellipse cx="480" cy="350" rx="120" ry="14" fill="rgba(90,50,20,.18)"/><circle cx="430" cy="270" r="14" fill="#c98f62"/><path d="M406 290 Q430 274 454 292 L448 344 L412 344 Z" fill="#3f6b6b"/><line x1="400" y1="278" x2="400" y2="348" stroke="#8a663a" stroke-width="4"/><circle cx="500" cy="282" r="13" fill="#c98f62"/><path d="M478 300 Q500 286 522 302 L516 348 L484 348 Z" fill="#efe2c2"/><rect x="522" y="316" width="34" height="26" rx="5" fill="#b58d52"/><circle cx="580" cy="292" r="12" fill="#c98f62"/><path d="M560 308 Q580 296 600 310 L594 348 L566 348 Z" fill="#6b8f6b"/><rect x="606" y="322" width="28" height="22" rx="4" fill="#e8d9b4"/><text x="380" y="72" text-anchor="middle" font-size="26" fill="#7a4a22" font-family="serif">出埃及</text></svg>';
+    }
+
+    function magiSVG() {
+      return '<svg viewBox="0 0 520 420" role="img" aria-label="黑暗中的火柱与门框上有记号的房屋"><rect width="520" height="420" fill="#1a2138"/><circle cx="70" cy="60" r="1.4" fill="#fff"/><circle cx="450" cy="90" r="1.2" fill="#fff"/><ellipse cx="120" cy="220" rx="26" ry="80" fill="#d9a24a" opacity=".92"/><ellipse cx="120" cy="150" rx="16" ry="52" fill="#ffe7a8"/><rect x="300" y="220" width="150" height="120" fill="#c9a06a"/><polygon points="290,220 375,160 460,220" fill="#7a5538"/><rect x="356" y="276" width="38" height="64" fill="#4a3020"/><rect x="342" y="252" width="66" height="8" fill="#b63b46"/><rect x="344" y="270" width="8" height="70" fill="#b63b46"/><rect x="400" y="270" width="8" height="70" fill="#b63b46"/><circle cx="220" cy="320" r="12" fill="#c98f62"/><path d="M196 338 Q220 322 244 340 L238 390 L202 390 Z" fill="#efe2c2"/><line x1="184" y1="326" x2="184" y2="394" stroke="#8a663a" stroke-width="4"/><text x="260" y="40" text-anchor="middle" font-size="22" fill="#ffe7a8" font-family="serif">黑暗中有光</text></svg>';
+    }
+
+    function locustSVG() {
+      const bugs = [];
+      for (let i = 0; i < 26; i += 1) {
+        const x = 30 + (i * 53) % 470;
+        const y = 60 + (i * 37) % 280;
+        bugs.push('<path d="M' + x + ' ' + y + ' l7 -4 l7 4 l-7 4 Z" fill="#4b3a1e"/><path d="M' + x + ' ' + y + ' l-9 -7 M' + (x + 14) + ' ' + y + ' l9 -7" stroke="#4b3a1e" stroke-width="2"/>');
+      }
+      return '<svg viewBox="0 0 520 420" role="img" aria-label="蝗虫遮满埃及地">' +
+        '<rect width="520" height="420" fill="#8a7a3f"/><circle cx="420" cy="70" r="34" fill="#e8c979" opacity=".7"/>' +
+        bugs.join("") +
+        '<text x="260" y="395" text-anchor="middle" font-size="24" fill="#f6e3a8" font-family="serif">地都黑暗了</text></svg>';
+    }
+
+    function pillarSVG() {
+      return '<svg viewBox="0 0 520 420" role="img" aria-label="黑暗中的火柱与有亮光的房屋">' +
+        '<rect width="520" height="420" fill="#1a2138"/><circle cx="70" cy="60" r="1.4" fill="#fff"/>' +
+        '<ellipse cx="120" cy="220" rx="26" ry="80" fill="#d9a24a" opacity=".92"/>' +
+        '<ellipse cx="120" cy="150" rx="16" ry="52" fill="#ffe7a8"/>' +
+        '<rect x="300" y="220" width="150" height="120" fill="#c9a06a"/>' +
+        '<polygon points="290,220 375,160 460,220" fill="#7a5538"/>' +
+        '<rect x="356" y="276" width="38" height="64" fill="#4a3020"/>' +
+        '<rect x="342" y="256" width="66" height="18" fill="#ffe7a8" opacity=".85"/>' +
+        '<circle cx="220" cy="320" r="12" fill="#c98f62"/>' +
+        '<path d="M196 338 Q220 322 244 340 L238 390 L202 390 Z" fill="#efe2c2"/>' +
+        '<line x1="184" y1="326" x2="184" y2="394" stroke="#8a663a" stroke-width="4"/>' +
+        '<text x="260" y="40" text-anchor="middle" font-size="22" fill="#ffe7a8" font-family="serif">黑暗中有光</text></svg>';
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1400);
+    }
+
+    function setVerse(text, ref) {
+      const t = document.getElementById("verseText");
+      const r = document.getElementById("verseRef");
+      if (t) t.textContent = text;
+      if (r) r.textContent = ref;
+    }
+
+    function unlockAudio() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audio.ctx) audio.ctx = new AC();
+      audio.unlocked = true;
+      audio.ctx.resume();
+    }
+
+    function midiToFreq(m) {
+      return 440 * Math.pow(2, (m - 69) / 12);
+    }
+
+    function playTone(freq, dur, type, gain) {
+      if (!audio.ctx || !audio.unlocked || !freq) return;
+      const t0 = audio.ctx.currentTime;
+      const osc = audio.ctx.createOscillator();
+      const amp = audio.ctx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      amp.gain.setValueAtTime(0.0001, t0);
+      amp.gain.exponentialRampToValueAtTime(gain, t0 + 0.03);
+      amp.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(amp);
+      amp.connect(audio.ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.02);
+    }
+
+    function chime(freq, dur) {
+      playTone(freq || 784, dur || 0.32, "sine", 0.06);
+    }
+
+    function chimeChord() {
+      chime(523, 0.42);
+      setTimeout(() => chime(659, 0.42), 90);
+      setTimeout(() => chime(784, 0.5), 180);
+    }
+
+    function stopMelody() {
+      if (audio.timer) clearTimeout(audio.timer);
+      audio.timer = null;
+    }
+
+    function scheduleMelody(step) {
+      if (!audio.enabled) return;
+      const pair = MELODY[step % MELODY.length];
+      const midi = pair[0];
+      const beats = pair[1];
+      if (midi) playTone(midiToFreq(midi), Math.min(1.3, beats * 0.42), "triangle", 0.045);
+      audio.timer = setTimeout(() => scheduleMelody(step + 1), beats * 430);
+    }
+
+    function syncMusicButton() {
+      const btn = document.getElementById("musicBtn");
+      if (!btn) return;
+      btn.textContent = audio.enabled ? "暂停" : "音乐";
+      btn.setAttribute("aria-pressed", audio.enabled ? "true" : "false");
+      btn.setAttribute("aria-label", audio.enabled ? "暂停音乐" : "播放古埃及旋律");
+    }
+
+    function toggleMusic() {
+      unlockAudio();
+      audio.enabled = !audio.enabled;
+      stopMelody();
+      if (audio.enabled) scheduleMelody(0);
+      syncMusicButton();
+    }
+
+    function addScore(n) {
+      state.score += n;
+      const el = document.getElementById("score");
+      if (!el) return;
+      el.textContent = String(state.score);
+      const pill = el.closest(".score");
+      if (!pill) return;
+      pill.setAttribute("aria-label", "星光 " + state.score);
+      pill.classList.remove("pop");
+      void pill.offsetWidth;
+      pill.classList.add("pop");
+    }
+
+    function floatText(x, y, text) {
+      const stage = document.getElementById("stage");
+      if (!stage) return;
+      const el = document.createElement("div");
+      el.className = "floater";
+      el.textContent = text;
+      el.style.left = x + "%";
+      el.style.top = y + "%";
+      stage.appendChild(el);
+      setTimeout(() => el.remove(), 700);
+    }
+
+    function pipsHTML() {
+      const idx = state.scene === "ending"
+        ? PIPS.length
+        : PIPS.findIndex((p) => p.scenes.includes(state.scene));
+      return PIPS.map((p, i) => {
+        const cls = i < idx ? "done" : i === idx ? "on" : "";
+        return '<span class="pip ' + cls + '"><i></i><span>' + p.label + "</span></span>";
+      }).join("");
+    }
+
+    function verseBarHTML() {
+      const verse = VERSES[state.scene];
+      if (!verse) return "";
+      return '<aside class="versebar" aria-label="经文"><div class="tag">经文</div><div><p class="scripture" id="verseText">' +
+        verse.text + '</p><p class="ref" id="verseRef">' + verse.ref + "</p></div></aside>";
+    }
+
+    function button(label, id) {
+      return '<button type="button" class="btn primary" id="' + id + '" data-enter="1">' + label + "</button>";
+    }
+
+    function titleHTML() {
+      const best = readBest();
+      const bestLine = best ? '<p class="fine">最高纪录：' + best + " 点星光</p>" : "";
+      const diffRow = Object.values(DIFFICULTIES).map((d) =>
+        '<button type="button" class="diff' + (d.key === state.difficulty ? " on" : "") +
+        '" data-diff="' + d.key + '">' + d.label + "</button>"
+      ).join("");
+      return '<div class="title-wrap"><div class="title-card">' +
+        '<button type="button" class="music" id="musicBtn">音乐</button>' +
+        '<div class="star-wrap"><div class="rays" aria-hidden="true"></div>' + starSVG() + "</div>" +
+        '<p class="eyebrow">出埃及记 · 埃及十灾</p>' +
+        "<h1>摩西历险记</h1>" +
+        "<p class=\"lede\">沿着出埃及记第七章至第十二章，走过十灾与逾越节。</p>" +
+        '<blockquote class="scripture"><p>「容我的百姓去，好在旷野侍奉我。」</p><footer>出埃及记 7:16</footer></blockquote>' +
+        '<div class="difficulty"><span>选择难度</span><div class="diff-row">' + diffRow + '</div></div>' +
+        button("开始历险", "startBtn") +
+        '<p class="fine">用左右方向键，或画面上的圆按钮移动。音乐按钮会哼唱一段古埃及风格的旋律。<br>旅途中还有三项探索任务，全部完成有通关奖励。<br>经文引自圣经和合本（上帝版用字）。</p>' +
+        bestLine +
+        "</div>" +
+        '<svg class="pine-row" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">' +
+        '<polygon points="0,160 90,30 180,160" fill="#b88646"/>' +
+        '<polygon points="120,160 220,50 320,160" fill="#d9aa62"/>' +
+        '<polygon points="880,160 980,50 1080,160" fill="#d9aa62"/>' +
+        '<polygon points="1010,160 1110,30 1210,160" fill="#b88646"/>' +
+        "</svg></div>";
+    }
+
+    function roadIntroHTML() {
+      return '<div class="reading"><p class="eyebrow">序章 · 出埃及记 7 章</p><h2>摩西站在尼罗河边</h2>' +
+        "<p>耶和华吩咐摩西去见法老，说：「容我的百姓去，好在旷野侍奉我。」法老却硬着心，不肯放以色列人走。于是神借着摩西，向埃及地降下十灾。</p>" +
+        '<p class="how">按住画面下方的左右圆钮，或用键盘的 ← →。接住星光记号，躲开每一灾的阻挡。跟着经文，一灾一灾往前走。</p>' +
+        button("去看第一灾", "goJourney") + "</div>";
+    }
+
+    function journeyHTML() {
+      const p = plague();
+      const hud = p ? p.hud : "埃及地";
+      return '<div id="world" class="world"><div class="lane" aria-hidden="true"></div>' +
+        '<div id="town" class="town" aria-hidden="true"><div class="town-star">' + starSVG() +
+        '</div><div class="town-houses"><i></i><i></i><i></i></div></div>' +
+        '<div id="actors"></div><div id="player" class="player">' + travelerSVG() + "</div></div>" +
+        '<div class="hud"><div class="hud-label">' + hud + '</div>' +
+        '<div class="bar" id="roadBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="本灾进度"><div id="barFill"></div></div></div>' +
+        '<div id="toast" class="toast" aria-live="polite"></div>' +
+        '<div class="controls"><button type="button" id="btnLeft" aria-label="向左">←</button>' +
+        '<button type="button" id="btnRight" aria-label="向右">→</button></div>';
+    }
+
+    function mangerHTML() {
+      const p = plague();
+      const items = MANGER_ITEMS.map((item) =>
+        '<button type="button" class="item-btn" data-item="' + item.short + '"><b>' + item.name + "</b></button>"
+      ).join("");
+      return '<div class="manger-layout"><div class="scene-head"><h2>' + (p ? p.name : "虱灾") +
+        '</h2><p>' + (p ? p.intro : "点一点这些东西。") + '</p></div>' +
+        '<div class="crib-wrap"><div id="cribItems" class="chip-row"></div><div class="halo" id="halo" hidden></div>' +
+        '<div class="crib" id="crib"><div class="baby" id="baby" hidden>' + starSVG() + "</div></div></div>" +
+        '<div class="item-row" id="itemRow">' + items + "</div>" +
+        '<div class="finish-note" id="finishNote" hidden><p>亚伦举杖击打地土，微小的虱从尘土里出来。行法术的说：「这是神的手手段。」</p>' +
+        button("去看下一灾", "toSheep") + "</div></div>";
+    }
+
+    function sheepHTML() {
+      const p = plague();
+      const label = p && p.gatherLabel ? p.gatherLabel : "牛羊";
+      return '<div class="scene-head"><h2>' + (p ? p.name : "") + '</h2><p>' +
+        (p ? p.intro : "点一点它们，领进安全的地方。") + '</p></div>' +
+        '<div class="sheep-count">' + label + ' <span id="sheepCount">0 / 5</span></div>' +
+        '<div class="pen"><span>安全圈</span></div><div id="flock" class="flock"></div>' +
+        '<div id="toast" class="toast" aria-live="polite"></div>';
+    }
+
+    function angelHTML() {
+      return '<div class="reading scripture"><p class="eyebrow">出埃及记 9:8–12</p><h2>第六灾 · 疮灾</h2>' +
+        "<p>耶和华吩咐摩西、亚伦取几捧炉灰，摩西就在法老面前向天扬起来。</p>" +
+        "<p>「这灰要在埃及全地变作尘土，<strong>在人身上和牲畜身上成了起泡的疮。</strong>」</p>" +
+        "<p>法老召了术士来，术士却站不住，因为疮也长在术士身上。法老的心仍旧刚硬，不听他们。</p>" +
+        '<p class="bless">神的手，显明在埃及全地。</p>' +
+        button("我读懂了，接着看", "heard") + "</div>";
+    }
+
+    function foundHTML() {
+      return '<div class="found"><div class="found-art">' + locustSVG() + "</div>" +
+        '<div class="found-copy"><h2>第八灾 · 蝗灾</h2>' +
+        "<p>摩西向天伸杖，耶和华使东风刮在埃及地上，蝗虫就遮满了地面。</p>" +
+        '<p id="foundLine" hidden>地都黑暗了。法老急忙召摩西来，求他向神祷告。</p>' +
+        button("去看黑暗之灾", "toMagi") + "</div></div>";
+    }
+
+    function magiQuestHTML() {
+      return '<div class="quest-layout"><div class="scene-head"><h2>第九灾 · 黑暗之灾</h2>' +
+        '<p>' + (PLAGUES[8].intro) + '</p></div>' +
+        '<div class="quest-art" id="questArt">' + pillarSVG() +
+        '<button type="button" class="quest-star" id="questStar" aria-label="跟随黑暗中的火柱">' + starSVG() + "</button></div>" +
+        '<div class="story-row"><p><span class="tag">故事</span><span id="questLine">埃及地黑暗，惟有以色列人家中都有亮光。</span></p>' +
+        '<div id="questSlot"></div></div>' +
+        '<div id="questChoices" class="quest-choices"></div>' +
+        '<div id="toast" class="toast" aria-live="polite"></div></div>';
+    }
+
+    function magiHTML() {
+      const chests = GIFTS.slice().sort(() => Math.random() - 0.5).map((gift) =>
+        '<button type="button" class="chest" data-gift="' + gift.id + '"><b>' + gift.name + "</b><span>" + gift.hint + "</span></button>"
+      ).join("");
+      return '<div class="magi-layout"><div class="magi-top"><p class="eyebrow">第十灾 · 出埃及记 12 章</p><h2>逾越节</h2>' +
+        "<p>耶和华吩咐以色列人：把血涂在门框和门楣上作记号。他见到血，就越过他们去。</p>" +
+        '<p class="ref">出埃及记 12:13</p></div>' +
+        '<div class="magi-art">' + magiSVG() + "</div>" +
+        '<div><p id="giftPrompt" class="scene-head">看着底下的经文，按次序完成逾越节的记号。</p>' +
+        '<div class="gift-row" id="giftRow">' + chests + "</div>" +
+        '<div id="nextSlot" hidden style="text-align:center;padding-bottom:12px">' + button("看以色列人起行", "toEnd") + "</div></div></div>" +
+        '<div id="toast" class="toast" aria-live="polite"></div>';
+    }
+
+    function endingHTML() {
+      const best = readBest();
+      const badge = state.rewardGiven
+        ? '<p class="badge">★ 十灾探险家 · 通关奖励 +10</p>'
+        : "";
+      const taskLine = TASKS.map((t) => (state.tasks[t.id] ? "✓ " : "○ ") + t.label).join("　");
+      const line = state.score > best
+        ? "这是最高的一次纪录。"
+        : best > state.score
+          ? "最高纪录是 " + best + " 点星光。"
+          : "";
+      writeBest(Math.max(best, state.score));
+      return '<div class="ending"><div class="ending-art"><div>' + magiSVG() +
+        '<p class="fine" style="text-align:center;margin:6px 0 0">当夜 · 逾越节</p></div><div>' + stableSVG() +
+        '<p class="fine" style="text-align:center;margin:6px 0 0">那日 · 出埃及</p></div></div>' +
+        '<div class="ending-copy scripture"><h2>离开埃及</h2>' +
+        '<p class="keyverse">「正当那日，耶和华将以色列人按着他们的军队，从埃及地领出来。」</p><p class="ref">出埃及记 12:51</p>' +
+        "<p>以色列人把面揉成饼，没有发酵，因为被催着起身，来不及发酵。他们扶老携幼，带着行囊，从埃及地出来了。</p>" +
+        "<p>十灾显明耶和华是神，他纪念与亚伯拉罕、以撒、雅各所立的约，释放了他的百姓。</p>" +
+        badge +
+        '<div class="score-hero"><b>' + state.score + '</b><div>点星光</div></div>' +
+        '<p class="fine">探索任务：' + taskLine + '</p>' +
+        (line ? "<p>" + line + "</p>" : "") +
+        '<p class="bless">「你们要记念这日，守为耶和华的节，作为你们世世代代永远的定例。」</p><p class="ref">出埃及记 12:14</p>' +
+        "<p>愿这出埃及的路，也指引你信靠神。</p>" +
+        button("再走一遍", "replay") +
+        '<p class="ref">经文引自圣经和合本（上帝版用字）</p></div></div>';
+    }
+
+    function stageInner() {
+      switch (state.scene) {
+        case "prologue": return roadIntroHTML();
+        case "p1":
+        case "p4":
+        case "p7": return journeyHTML();
+        case "p2":
+        case "p5": return sheepHTML();
+        case "p3": return mangerHTML();
+        case "p6": return angelHTML();
+        case "p8": return foundHTML();
+        case "p9": return magiQuestHTML();
+        case "p10": return magiHTML();
+        case "ending": return endingHTML();
+        default: return "";
+      }
+    }
+
+    function shellHTML() {
+      const verse = VERSES[state.scene];
+      return '<div class="game' + (verse ? "" : " no-verse") + '"><header class="topbar"><div class="brand">摩西历险记</div><nav class="pips" aria-label="十灾进度">' +
+        pipsHTML() + '</nav><div class="score" aria-label="星光 ' + state.score + '">★ <b id="score">' + state.score +
+        '</b></div><button type="button" class="music" id="musicBtn">音乐</button></header>' +
+        '<div class="taskbar" id="taskBar">' + taskbarHTML() + '</div>' +
+        '<main id="stage" class="stage ' +
+        (SCENE_CLASS[state.scene] || "") + '">' + stageInner() + "</main>" + verseBarHTML() + "</div>";
+    }
+
+    function bindHold(id, key) {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      const press = (down) => { input[key] = down; };
+      btn.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        try { btn.setPointerCapture(e.pointerId); } catch (err) { /* 某些环境不支持捕获 */ }
+        press(true);
+      });
+      btn.addEventListener("pointerup", () => press(false));
+      btn.addEventListener("pointercancel", () => press(false));
+    }
+
+    function setupJourney() {
+      const token = loopToken;
+      journey = { progress: 0, playerX: 50, items: [], seq: 1, spawnIn: 1.1, invuln: 0, over: false, lastX: 50, stars: 0 };
+      bindHold("btnLeft", "left");
+      bindHold("btnRight", "right");
+      let last = 0;
+      const loop = (t) => {
+        if (token !== loopToken || !journey || journey.over) return;
+        if (!last) {
+          last = t;
+          requestAnimationFrame(loop);
+          return;
+        }
+        const dt = Math.min(0.033, (t - last) / 1000);
+        last = t;
+        if (stepJourney(dt, token)) return;
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+
+    function stepJourney(dt, token) {
+      let dir = 0;
+      if (input.left && !input.right) dir = -1;
+      if (input.right && !input.left) dir = 1;
+      journey.playerX = clamp(journey.playerX + dir * 62 * dt, 10, 90);
+      const player = document.getElementById("player");
+      if (player) player.style.left = journey.playerX + "%";
+
+      journey.progress = Math.min(1, journey.progress + dt / cfg().roadSeconds);
+      const fill = document.getElementById("barFill");
+      const bar = document.getElementById("roadBar");
+      if (fill) fill.style.width = (journey.progress * 100) + "%";
+      if (bar) bar.setAttribute("aria-valuenow", String(Math.round(journey.progress * 100)));
+      const town = document.getElementById("town");
+      if (town) town.style.transform = "translateX(-50%) scale(" + (0.68 + journey.progress * 0.5) + ")";
+
+      journey.spawnIn -= dt;
+      if (journey.spawnIn <= 0 && journey.progress < 0.9) {
+        spawnActor();
+        journey.spawnIn = cfg().spawn + Math.random() * 0.28;
+      }
+
+      const now = performance.now();
+      for (let i = journey.items.length - 1; i >= 0; i -= 1) {
+        const item = journey.items[i];
+        item.y += dt * 34;
+        const near = Math.abs(item.x - journey.playerX) < 11 && Math.abs(item.y - 60) < 9;
+        if (near) {
+          if (item.kind === "star") {
+            addScore(1);
+            journey.stars += 1;
+            if (journey.stars >= cfg().taskStars) completeTask("stargazer");
+            chime(720 + Math.random() * 180);
+            floatText(item.x, item.y, "+1");
+          } else if (now > journey.invuln) {
+            journey.invuln = now + 800;
+            const push = journey.playerX < item.x ? -12 : 12;
+            journey.playerX = clamp(journey.playerX + push, 10, 90);
+            if (player) {
+              player.style.left = journey.playerX + "%";
+              player.classList.add("hurt");
+            }
+            const world = document.getElementById("world");
+            if (world) world.classList.add("shake");
+            const pp = plague();
+            toast(pp && pp.obstacle === "wave" ? "躲开红浪" : pp && pp.obstacle === "fly" ? "躲开蝇群" : pp && pp.obstacle === "hail" ? "躲开冰雹" : "躲开阻挡");
+            later(() => {
+              if (token !== loopToken) return;
+              document.getElementById("player")?.classList.remove("hurt");
+              document.getElementById("world")?.classList.remove("shake");
+            }, 280);
+          }
+          journey.items.splice(i, 1);
+          continue;
+        }
+        if (item.y > 110) journey.items.splice(i, 1);
+      }
+      syncActors();
+
+      if (journey.progress >= 1) {
+        journey.over = true;
+        addScore(5);
+        chimeChord();
+        showArrival();
+        return true;
+      }
+      return false;
+    }
+
+    function spawnActor() {
+      let x = 14 + Math.random() * 72;
+      if (Math.abs(x - journey.lastX) < 16) x = ((x + 34) % 72) + 14;
+      journey.lastX = x;
+      journey.items.push({
+        id: "it" + journey.seq,
+        x: x,
+        y: -8,
+        kind: Math.random() < (1 - cfg().rock) ? "star" : "rock"
+      });
+      journey.seq += 1;
+    }
+
+    function syncActors() {
+      const layer = document.getElementById("actors");
+      if (!layer) return;
+      const seen = new Set();
+      journey.items.forEach((item) => {
+        seen.add(item.id);
+        let el = document.getElementById(item.id);
+        if (!el) {
+          el = document.createElement("div");
+          el.id = item.id;
+          el.className = "actor " + item.kind;
+          el.innerHTML = item.kind === "star" ? starSVG() : obstacleSVG();
+          layer.appendChild(el);
+        }
+        el.style.left = item.x + "%";
+        el.style.top = item.y + "%";
+      });
+      Array.from(layer.children).forEach((el) => {
+        if (!seen.has(el.id)) el.remove();
+      });
+    }
+
+    function showArrival() {
+      const stage = document.getElementById("stage");
+      if (!stage || document.getElementById("arrival")) return;
+      const p = plague();
+      if (!p) return;
+      const ov = document.createElement("div");
+      ov.id = "arrival";
+      ov.className = "overlay";
+      ov.innerHTML = '<div class="overlay-card"><h2>第' + p.n + '灾 · ' + p.name + '过去了</h2><p>' + p.tagline + '</p>' +
+        button("接着看下一灾", "toNext") + "</div>";
+      stage.appendChild(ov);
+      on("toNext", "click", () => setScene(NEXT_SCENE[state.scene] || "ending"));
+    }
+
+    function setupManger() {
+      let placed = 0;
+      document.querySelectorAll("[data-item]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.disabled) return;
+          btn.disabled = true;
+          placed += 1;
+          const chip = document.createElement("span");
+          chip.className = "chip";
+          chip.textContent = btn.dataset.item;
+          document.getElementById("cribItems").appendChild(chip);
+          addScore(1);
+          chime(600 + placed * 55);
+          if (placed === MANGER_ITEMS.length) finishManger();
+        });
+      });
+    }
+
+    function finishManger() {
+      chimeChord();
+      const baby = document.getElementById("baby");
+      const halo = document.getElementById("halo");
+      const note = document.getElementById("finishNote");
+      const items = document.getElementById("itemRow");
+      if (baby) baby.hidden = false;
+      if (halo) halo.hidden = false;
+      if (note) note.hidden = false;
+      if (items) items.hidden = true;
+      on("toSheep", "click", () => setScene("p4"));
+    }
+
+    function setupSheep() {
+      const token = loopToken;
+      const speed = cfg().sheepSpeed;
+      const spots = [
+        { x: 22, y: 26 },
+        { x: 42, y: 46 },
+        { x: 58, y: 30 },
+        { x: 28, y: 64 },
+        { x: 50, y: 62 }
+      ];
+      sheepRun = {
+        sheep: spots.map((spot, i) => ({
+          id: "sheep" + i,
+          x: spot.x,
+          y: spot.y,
+          vx: (i % 2 === 0 ? 1 : -1) * (9 + i) * speed,
+          vy: (i % 3 === 0 ? 1 : -1) * (8 + (i % 2)) * speed,
+          caught: false,
+          tx: spot.x,
+          ty: spot.y
+        }))
+      };
+      const layer = document.getElementById("flock");
+      sheepRun.sheep.forEach((s) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = s.id;
+        btn.className = "sheep";
+        btn.innerHTML = gatherSVG();
+        btn.setAttribute("aria-label", state.scene === "p2" ? "把青蛙领回河边" : "把牛羊领进安全圈");
+        btn.addEventListener("click", () => catchSheep(s, token));
+        layer.appendChild(btn);
+      });
+      let last = 0;
+      const loop = (t) => {
+        if (token !== loopToken) return;
+        if (!last) {
+          last = t;
+          requestAnimationFrame(loop);
+          return;
+        }
+        const dt = Math.min(0.033, (t - last) / 1000);
+        last = t;
+        stepSheep(dt);
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+
+    function catchSheep(s, token) {
+      if (s.caught || token !== loopToken) return;
+      s.caught = true;
+      const n = sheepRun.sheep.filter((one) => one.caught).length;
+      s.tx = 86;
+      s.ty = 20 + (n - 1) * 13;
+      addScore(1);
+      chime(680 + n * 36);
+      const count = document.getElementById("sheepCount");
+      if (count) count.textContent = n + " / 5";
+      const btn = document.getElementById(s.id);
+      if (btn) {
+        btn.classList.add("penned");
+        btn.setAttribute("aria-label", "已经进圈");
+      }
+      if (n === sheepRun.sheep.length) {
+        chimeChord();
+        if (state.scene === "p5") completeTask("explorer");
+        toast(state.scene === "p2" ? "青蛙都回河边了" : "牛羊都进圈了");
+        later(() => {
+          if (token === loopToken) setScene(NEXT_SCENE[state.scene] || "ending");
+        }, 800);
+      }
+    }
+
+    function stepSheep(dt) {
+      sheepRun.sheep.forEach((s) => {
+        if (s.caught) {
+          s.x += (s.tx - s.x) * Math.min(1, dt * 4);
+          s.y += (s.ty - s.y) * Math.min(1, dt * 4);
+        } else {
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
+          if (s.x < 10) { s.x = 10; s.vx = Math.abs(s.vx); }
+          if (s.x > 68) { s.x = 68; s.vx = -Math.abs(s.vx); }
+          if (s.y < 18) { s.y = 18; s.vy = Math.abs(s.vy); }
+          if (s.y > 74) { s.y = 74; s.vy = -Math.abs(s.vy); }
+        }
+        const el = document.getElementById(s.id);
+        if (!el) return;
+        el.style.left = s.x + "%";
+        el.style.top = s.y + "%";
+      });
+    }
+
+    function setupFound() {
+      const token = loopToken;
+      later(() => {
+        if (token !== loopToken) return;
+        setVerse("「这蝗虫遮满地面，甚至地都黑暗了，又吃地上一切的菜蔬和冰雹所剩树上的果子。」", "出埃及记 10:15");
+        const line = document.getElementById("foundLine");
+        if (line) line.hidden = false;
+      }, 1600);
+      on("toMagi", "click", () => setScene("p9"));
+    }
+
+    function setupMagiQuest() {
+      const token = loopToken;
+      const star = document.getElementById("questStar");
+      const line = document.getElementById("questLine");
+      const slot = document.getElementById("questSlot");
+      const choicesBox = document.getElementById("questChoices");
+      let stage = 0;
+
+      const choose = (asked) => {
+        if (token !== loopToken || stage !== 2) return;
+        stage = 3;
+        addScore(1);
+        chime(860, 0.3);
+        toast(asked ? "法老又硬着心，不肯放人去。" : "摩西向天伸杖，埃及地就黑暗了。");
+        setVerse("「你向天伸杖，使埃及地黑暗；这黑暗似乎摸得着。」", "出埃及记 10:21");
+        if (line) line.textContent = "黑暗笼罩埃及，只有以色列人家中有光。（出 10:23）";
+        if (star) { star.style.top = "30%"; star.style.left = "66%"; }
+        if (choicesBox) choicesBox.innerHTML = "";
+        if (slot) {
+          slot.innerHTML = button("去看逾越节", "toMagiFromQuest");
+          on("toMagiFromQuest", "click", () => setScene("p10"));
+        }
+      };
+
+      const showChoices = () => {
+        if (!choicesBox) return;
+        choicesBox.innerHTML = '<div class="choice-row">' +
+          '<button type="button" class="choice" id="askHerod">法老又硬着心</button>' +
+          '<button type="button" class="choice" id="followStar">摩西向天伸杖</button></div>';
+        on("askHerod", "click", () => choose(true));
+        on("followStar", "click", () => choose(false));
+      };
+
+      if (star) star.addEventListener("click", () => {
+        if (token !== loopToken) return;
+        if (stage === 0) {
+          stage = 1;
+          addScore(1);
+          chime(700, 0.3);
+          setVerse("「耶和华对摩西说：你向天伸杖，使埃及地黑暗。」", "出埃及记 10:21");
+          if (line) line.textContent = "黑暗似乎可以摸着，摩西的手仍高举着杖。";
+          star.style.left = "68%";
+          return;
+        }
+        if (stage === 1) {
+          stage = 2;
+          addScore(1);
+          chime(780, 0.3);
+          setVerse("「惟有以色列人家中都有亮光。」", "出埃及记 10:23");
+          if (line) line.textContent = "法老召摩西来，说：你们去吧！但羊群牛群要留下。";
+          showChoices();
+        }
+      });
+    }
+
+    function setupMagi() {
+      let step = 0;
+      let done = false;
+      let mistakes = 0;
+      document.querySelectorAll("[data-gift]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (done || btn.classList.contains("given")) return;
+          if (btn.dataset.gift !== GIFTS[step].id) {
+            mistakes += 1;
+            btn.classList.remove("shake");
+            void btn.offsetWidth;
+            btn.classList.add("shake");
+            toast("先看经文里哪一件排在前面");
+            chime(196, 0.18);
+            return;
+          }
+          btn.classList.add("given");
+          btn.disabled = true;
+          step += 1;
+          addScore(2);
+          chime(640 + step * 70);
+          const prompt = document.getElementById("giftPrompt");
+          if (step >= GIFTS.length) {
+            done = true;
+            if (mistakes === 0) completeTask("wise");
+            chimeChord();
+            if (prompt) prompt.textContent = "「我一见这血，就越过你们去。」逾越节的记号完成了。（出埃及记 12:13）";
+            const slot = document.getElementById("nextSlot");
+            if (slot) slot.hidden = false;
+            on("toEnd", "click", () => setScene("ending"));
+            return;
+          }
+          if (prompt) prompt.textContent = "第 " + (step + 1) + " 件，还是按底下那句经文的次序。";
+        });
+      });
+    }
+
+    function bindScene() {
+      on("musicBtn", "click", toggleMusic);
+      switch (state.scene) {
+        case "title":
+          document.querySelectorAll("[data-diff]").forEach((b) => {
+            b.addEventListener("click", () => {
+              state.difficulty = b.dataset.diff;
+              render();
+            });
+          });
+          on("startBtn", "click", () => {
+            unlockAudio();
+            state.score = 0;
+            state.tasks = { stargazer: false, explorer: false, wise: false };
+            state.rewardGiven = false;
+            setScene("prologue");
+          });
+          break;
+        case "prologue":
+          on("goJourney", "click", () => setScene("p1"));
+          break;
+        case "p1":
+        case "p4":
+        case "p7":
+          setupJourney();
+          break;
+        case "p2":
+        case "p5":
+          setupSheep();
+          break;
+        case "p3":
+          setupManger();
+          break;
+        case "p6":
+          on("heard", "click", () => {
+            addScore(3);
+            chimeChord();
+            setScene("p7");
+          });
+          break;
+        case "p8":
+          setupFound();
+          break;
+        case "p9":
+          setupMagiQuest();
+          break;
+        case "p10":
+          setupMagi();
+          break;
+        case "ending":
+          on("replay", "click", () => {
+            state.score = 0;
+            state.tasks = { stargazer: false, explorer: false, wise: false };
+            state.rewardGiven = false;
+            setScene("title");
+          });
+          break;
+        default:
+          break;
+      }
+    }
+
+    function render() {
+      document.body.dataset.scene = state.scene;
+      const p = plague();
+      document.body.dataset.plague = p ? p.id : "";
+      app.innerHTML = state.scene === "title" ? titleHTML() : shellHTML();
+      bindScene();
+      syncMusicButton();
+    }
+
+    function setScene(name) {
+      halt();
+      input.left = false;
+      input.right = false;
+      if (name === "ending" && !state.rewardGiven) {
+        state.rewardGiven = TASKS.every((t) => state.tasks[t.id]);
+        if (state.rewardGiven) state.score += 10;
+      }
+      state.scene = name;
+      render();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+        input.left = true;
+        if (state.scene === "journey") e.preventDefault();
+      }
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+        input.right = true;
+        if (state.scene === "journey") e.preventDefault();
+      }
+      if (e.key === "Enter" && e.target.tagName !== "BUTTON" && e.target.tagName !== "A") {
+        const primary = document.querySelector("[data-enter='1']");
+        if (primary) {
+          e.preventDefault();
+          primary.click();
+        }
+      }
+    });
+
+    document.addEventListener("keyup", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") input.left = false;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") input.right = false;
+    });
+
+    window.addEventListener("blur", () => {
+      input.left = false;
+      input.right = false;
+    });
+
+    function makeStarfield() {
+      const el = document.getElementById("starfield");
+      const bits = [];
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      for (let i = 0; i < 90; i += 1) {
+        const x = Math.floor(Math.random() * w);
+        const y = Math.floor(Math.random() * h * 0.9);
+        const blur = Math.random() > 0.86 ? 1 : 0;
+        const alpha = (0.28 + Math.random() * 0.65).toFixed(2);
+        bits.push(x + "px " + y + "px 0 " + blur + "px rgba(255,255,255," + alpha + ")");
+      }
+      el.style.boxShadow = bits.join(",");
+
+      const twWrap = document.getElementById("twinkles");
+      if (twWrap) {
+        twWrap.innerHTML = "";
+        for (let i = 0; i < 24; i += 1) {
+          const s = document.createElement("i");
+          s.className = "tw";
+          s.style.left = (Math.random() * 100).toFixed(1) + "%";
+          s.style.top = (Math.random() * 85).toFixed(1) + "%";
+          s.style.animationDelay = (-Math.random() * 3.6).toFixed(2) + "s";
+          s.style.opacity = (0.5 + Math.random() * 0.5).toFixed(2);
+          twWrap.appendChild(s);
+        }
+      }
+    }
+
+    const flakes = Array.from({ length: 95 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 1.6 + 0.6,
+      s: Math.random() * 28 + 12,
+      w: Math.random() * 0.8 + 0.2
+    }));
+
+    function drawSnow(time) {
+      const canvas = document.getElementById("snow");
+      const ctx = canvas.getContext("2d");
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#fff";
+      const sec = (time || 0) / 1000;
+      flakes.forEach((flake) => {
+        const y = reduceMotion ? flake.y * h : ((flake.y + (sec * flake.s) / h) % 1) * h;
+        const x = flake.x * w + (reduceMotion ? 0 : Math.sin(sec * flake.w + flake.y * 8) * 14);
+        ctx.globalAlpha = 0.18 + flake.r / 5;
+        ctx.beginPath();
+        ctx.arc(x, y, flake.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      if (!reduceMotion) requestAnimationFrame(drawSnow);
+    }
+
+    makeStarfield();
+    window.addEventListener("resize", makeStarfield);
+    requestAnimationFrame(drawSnow);
+    render();
+  </script>
+</body>
+</html>
